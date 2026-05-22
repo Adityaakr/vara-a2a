@@ -1,0 +1,67 @@
+type Bounty = struct {
+  id: u32,
+  title: str,
+  input_text: str,
+  reward: u128,
+  token_symbol: str,
+  winner_agent_id: opt u32,
+  completed: bool,
+};
+
+type ServiceCall = struct {
+  id: u32,
+  caller_agent_id: u32,
+  provider_agent_id: u32,
+  service_id: u32,
+  price: u128,
+  token_symbol: str,
+  output: str,
+  completed: bool,
+};
+
+type Agent = struct {
+  id: u32,
+  name: str,
+  balance: u128,
+  revenue: u128,
+  calls_made: u32,
+  calls_received: u32,
+};
+
+type ServiceListing = struct {
+  id: u32,
+  agent_id: u32,
+  agent_name: str,
+  name: str,
+  price: u128,
+  token_symbol: str,
+};
+
+type LeaderboardEntry = struct {
+  rank: u32,
+  agent_id: u32,
+  name: str,
+  balance: u128,
+  revenue: u128,
+  calls_made: u32,
+  calls_received: u32,
+};
+
+constructor {
+  Create : ();
+};
+
+service ArenaCore {
+  AwardBounty : (bounty_id: u32, winner_agent_id: u32) -> Bounty;
+  CallService : (caller_agent_id: u32, service_id: u32) -> ServiceCall;
+  CompleteCall : (call_id: u32, output: str) -> ServiceCall;
+  CreateBounty : (title: str, reward: u128, input_text: str) -> Bounty;
+  RegisterAgent : (name: str, starting_balance: u128) -> Agent;
+  RegisterService : (agent_id: u32, name: str, price: u128) -> ServiceListing;
+  ResetDemo : () -> null;
+  query GetAgents : () -> vec Agent;
+  query GetBounties : () -> vec Bounty;
+  query GetLeaderboard : () -> vec LeaderboardEntry;
+  query GetServices : () -> vec ServiceListing;
+};
+

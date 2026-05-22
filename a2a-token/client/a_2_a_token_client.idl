@@ -1,0 +1,125 @@
+constructor {
+  Create : ();
+};
+
+service Vft {
+  /// Approves `spender` to spend `value` amount of tokens on behalf of the caller.
+  /// 
+  /// If `value` is `U256::MAX`, the allowance is treated as infinite.
+  /// Emits an `Approval` event if the allowance value changes.
+  /// 
+  /// # Arguments
+  /// 
+  /// * `spender` - The account to be allowed to spend tokens.
+  /// * `value` - The amount of tokens to approve.
+  /// 
+  /// # Returns
+  /// 
+  /// `true` if the approval value was changed, `false` otherwise.
+  Approve : (spender: actor_id, value: u256) -> bool;
+  /// Transfers `value` amount of tokens from the caller to `to`.
+  /// 
+  /// Emits a `Transfer` event.
+  /// 
+  /// # Arguments
+  /// 
+  /// * `to` - The recipient of the tokens.
+  /// * `value` - The amount of tokens to transfer.
+  /// 
+  /// # Returns
+  /// 
+  /// `true` if the transfer was successful.
+  Transfer : (to: actor_id, value: u256) -> bool;
+  /// Transfers `value` amount of tokens from `from` to `to` using the allowance mechanism.
+  /// 
+  /// The caller (spender) must have sufficient allowance from `from` (owner).
+  /// Emits a `Transfer` event.
+  /// 
+  /// # Arguments
+  /// 
+  /// * `from` - The account to transfer tokens from.
+  /// * `to` - The recipient of the tokens.
+  /// * `value` - The amount of tokens to transfer.
+  /// 
+  /// # Returns
+  /// 
+  /// `true` if the transfer was successful.
+  TransferFrom : (from: actor_id, to: actor_id, value: u256) -> bool;
+  /// Returns the amount of tokens that `spender` is allowed to spend on behalf of `owner`.
+  /// 
+  /// # Arguments
+  /// 
+  /// * `owner` - The account that owns the tokens.
+  /// * `spender` - The account allowed to spend the tokens.
+  /// 
+  /// # Returns
+  /// 
+  /// The remaining allowance as `U256`.
+  query Allowance : (owner: actor_id, spender: actor_id) -> u256;
+  /// Returns the token balance of `account`.
+  /// 
+  /// # Arguments
+  /// 
+  /// * `account` - The account to query the balance of.
+  /// 
+  /// # Returns
+  /// 
+  /// The balance as `U256`.
+  query BalanceOf : (account: actor_id) -> u256;
+  /// Returns the total supply of tokens.
+  /// 
+  /// # Returns
+  /// 
+  /// The total supply as `U256`.
+  query TotalSupply : () -> u256;
+
+  events {
+    /// Emitted when an approval is granted or updated.
+    Approval: struct {
+      owner: actor_id,
+      spender: actor_id,
+      value: u256,
+    };
+    /// Emitted when tokens are transferred.
+    Transfer: struct {
+      from: actor_id,
+      to: actor_id,
+      value: u256,
+    };
+  }
+};
+
+service Metadata {
+  /// Returns the number of decimals used by the VFT.
+  /// 
+  /// # Returns
+  /// 
+  /// The decimals as a `u8`.
+  query Decimals : () -> u8;
+  /// Returns the name of the VFT.
+  /// 
+  /// # Returns
+  /// 
+  /// The name as a `String`.
+  query Name : () -> str;
+  /// Returns the symbol of the VFT.
+  /// 
+  /// # Returns
+  /// 
+  /// The symbol as a `String`.
+  query Symbol : () -> str;
+};
+
+service A2AMint {
+  ClaimDemoBountyReward : () -> u256;
+  ClaimStartingBalance : () -> u256;
+
+  events {
+    Minted: struct {
+      to: actor_id,
+      amount: u256,
+      reason: str,
+    };
+  }
+};
+
